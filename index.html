@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cognitive test practice</title>
+<meta name="claude:search" content="A timed practice test for a four-part online cognitive assessment: numerical, verbal, abstract and critical thinking reasoning. You take each section on its own or the full run against its own countdown, one question per screen, then see your score with explanations and retake with fresh questions. Standard and Hard difficulty modes. White page with green and pink blocks, like an aptitude test simulator that works on a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eef5f1);--mut:light-dark(#4a5550,#a9bab1);--em:#00a86b;--emk:light-dark(#00704a,#46dca0);--pk:light-dark(#ffd6e0,#3d1d27);--pki:light-dark(#5a1628,#ffd6e0);--ln:light-dark(#d5ddd8,#1e3a2c);--cd:light-dark(#f3f7f5,#0a2118);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+main{max-width:1000px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:800;margin:0}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+h3{font-size:18px;margin:0}
+a{color:var(--emk)}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:48px;padding:10px 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+button.pri{background:var(--em);border-color:var(--em);color:#fff}
+button:focus-visible{outline:3px solid var(--emk);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.hero{background:var(--em);color:#fff;padding:28px 16px 24px}
+.hero>div{max-width:1000px;margin:0 auto}
+.hero p{margin:10px 0 0;max-width:60ch}
+.small{font-size:14px;color:var(--mut)}
+.hero .small{color:#eafff5}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:20px 0}
+.sec{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.sec .n{font-size:34px;font-weight:800;line-height:1}
+.sec p{margin:0;font-size:15px;color:var(--mut)}
+.sec button{margin-top:auto}
+.full{background:var(--pk);color:var(--pki);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.full p{margin:0;max-width:52ch}
+.full button{border-color:var(--pki);color:var(--pki)}
+.mode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:22px}.ml{font-weight:600;margin-right:4px}.mode button{min-width:110px}.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#mNote{margin:8px 0 0}
+.panel{margin-top:28px}
+.panel ul{padding-left:20px;margin:0}
+.panel li{margin:6px 0}
+.hist{display:flex;flex-direction:column;gap:6px}
+.hrow{display:flex;gap:10px;align-items:center;font-size:15px}
+.hrow .hn{width:6.5em;flex:none}.hrun{border:1px solid var(--ln);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}.hh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.tag{font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--cd);border:1px solid var(--ln)}.tag.hard{background:var(--pk);color:var(--pki);border-color:var(--pk)}.hist{gap:10px}
+.hbar{flex:1;height:10px;background:var(--cd);border-radius:6px;overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--em)}
+/* run */
+.top{position:sticky;top:0;background:var(--bg);padding:12px 0 8px;z-index:2;border-bottom:1px solid var(--ln)}
+.tl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+#rtime{font-variant-numeric:tabular-nums;font-size:20px}
+#rtime.low{color:var(--bad)}
+.track{height:6px;background:var(--cd);border-radius:4px;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--em);transition:width .25s linear}
+.cap{font-weight:600;margin:16px 0 6px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;max-width:620px}
+th,td{border:1px solid var(--ln);padding:6px 8px;text-align:right;font-size:15px}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--cd)}
+svg.chart{width:100%;max-width:520px;height:auto;display:block;color:var(--ink)}
+.sv{font-size:12px;fill:currentColor;font-weight:600}.sl{font-size:12px;fill:currentColor}
+.pass{background:var(--cd);border-left:4px solid var(--em);padding:12px 14px;border-radius:6px;margin-top:16px;font-size:16px}
+.pre{margin:16px 0 4px;color:var(--mut);font-size:14px}
+#q{font-size:19px;line-height:1.35;margin:16px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font-weight:400;border:2px solid var(--ln);background:var(--bg);width:100%}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt[aria-checked=true]{border-color:var(--em);background:var(--cd)}
+.opt[aria-checked=true] .k{background:var(--em);border-color:var(--em);color:#fff}
+.seq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:520px;margin-top:16px}
+svg.fr{width:100%;height:auto;display:block;color:var(--ink)}
+.qm{display:grid;place-items:center;border:2px dashed var(--ln);border-radius:6px;font-size:28px;font-weight:800;color:var(--mut);aspect-ratio:1}
+.opts.abs{grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px}
+.opts.abs .opt{flex-direction:column;padding:8px;gap:6px;align-items:stretch}
+.opts.abs .opt .k{align-self:center}
+.act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.act button{min-width:120px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+/* results */
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:16px 0}
+.sc{background:var(--cd);border-radius:14px;padding:16px;border:1px solid var(--ln)}
+.sc .big{font-size:40px;font-weight:800;line-height:1}
+.sc .big span{font-size:20px;color:var(--mut)}
+details{border:1px solid var(--ln);border-radius:12px;margin:10px 0;padding:0 14px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+.rv{border-top:1px solid var(--ln);padding:12px 0;font-size:15px}
+.rv .st{font-weight:700}
+.ok{color:var(--emk)}.no{color:var(--bad)}.sk{color:var(--mut)}
+.rv .mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:330px;margin:6px 0}
+.brk{background:var(--pk);color:var(--pki);border-radius:14px;padding:22px;margin-top:20px}
+.brk button{border-color:var(--pki);color:var(--pki)}
+.brk button.pri{background:var(--em);border-color:var(--em);color:#fff}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 6px;font-size:13px}#q{font-size:17px}.opts.abs{grid-template-columns:repeat(2,minmax(0,1fr))}.act button{flex:1}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div>
+<h1>Cognitive test practice</h1>
+<p>Four timed sections in the same shape as the MoMo Talent 2027 test on TestGorilla: one question per screen, no going back, a countdown per section. Every retake gives you new numerical and abstract questions. Pick Hard for multi-step maths, denser passages, more abstract rules and tougher logic.</p>
+<p class="small">Unofficial practice. All questions are original, not real test items. Pen, paper and a calculator are fine here, as in the real test.</p>
+</div></div>
+<main>
+<section id="home">
+<div class="mode" role="group" aria-label="Difficulty"><span class="ml">Difficulty</span><button id="mStd" aria-pressed="true">Standard</button><button id="mHard" aria-pressed="false">Hard</button></div>
+<p class="small" id="mNote"></p>
+<div class="secs" id="secs"></div>
+<div class="full">
+<p><b>Full run, 93 questions in 42 minutes.</b> The four sections back to back in the real order, with a break screen between them. Uses the difficulty picked above.</p>
+<button id="startFull" class="pri" style="background:var(--em);border-color:var(--em);color:#fff">Start full run</button>
+</div>
+<div class="panel" id="histPanel" hidden>
+<h2>Your recent scores</h2>
+<p class="small" style="margin-top:-6px">One box per attempt, newest first, with the difficulty and when you finished it.</p>
+<div class="hist" id="hist"></div>
+</div>
+<div class="panel">
+<h2>What to expect on the day</h2>
+<ul>
+<li><b>One question per screen, and you can't go back</b> to change an answer. Each test opens with a few unscored practice questions to show the format. (<a href="https://www.graduatesfirst.com/aptitude-tests-publishers/testgorilla" target="_blank" rel="noopener">GraduatesFirst</a>)</li>
+<li><b>Always guess.</b> Wrong answers aren't penalised, but skipped ones count as wrong. Scores are percentiles against other test takers. (<a href="https://www.graduatesfirst.com/aptitude-tests-publishers/testgorilla" target="_blank" rel="noopener">GraduatesFirst</a>)</li>
+<li><b>Abstract is a speed test.</b> 50 picture sequences in 10 minutes; you pick the next image. Most people don't finish, and TestGorilla says even top performers may get only about half right, so don't panic and don't stall. (<a href="https://testgorilla.com/blog/intro-testgorilla-abstract-reasoning-test" target="_blank" rel="noopener">TestGorilla</a>)</li>
+<li><b>Verbal mixes two kinds:</b> word relationships (analogies, synonyms, opposites) and short passages where you mark a statement True, False or Cannot say. (<a href="https://testgorilla.com/test-library/cognitive-ability-tests/verbal-reasoning-test" target="_blank" rel="noopener">TestGorilla</a>)</li>
+<li><b>Numerical</b> uses tables, charts, percentages, ratios, number series and estimation. (<a href="https://www.testgorilla.com/test-library/cognitive-ability-tests/numerical-reasoning-test/" target="_blank" rel="noopener">TestGorilla</a>)</li>
+<li><b>Critical thinking</b> covers syllogisms, inferences, assumptions, flawed arguments, arrangements and cause and effect, in 12 minutes. (<a href="https://www.testgorilla.com/test-library/cognitive-ability-tests/critical-thinking-test/" target="_blank" rel="noopener">TestGorilla</a>)</li>
+<li><b>From 2025 MoMo Talent candidates</b> on a public forum: you check your camera and mic first, there's a break between sections, and many found the abstract section hardest. Some saw a "not fluent in English" option giving 20% extra time; posters disagreed on whether choosing it affects how you're compared. (<a href="https://voz.vn/t/cognitive-test-momo-talent.1102397/" target="_blank" rel="noopener">Voz forum</a>)</li>
+<li><b>From your invite:</b> due by 6 PM on Saturday, December 19. Use a laptop with Chrome, Firefox, Safari or Edge, a quiet room and stable internet. AI tools and outside help are banned, and webcam snapshots are taken.</li>
+</ul>
+<h2 style="margin-top:22px">Pacing</h2>
+<ul>
+<li><b>Numerical:</b> about 50 seconds a question. Find only the cells you need, and estimate first to rule options out.</li>
+<li><b>Verbal:</b> about 40 seconds. Judge only from the passage. Words like all, only and always usually point to Cannot say or False.</li>
+<li><b>Abstract:</b> about 12 seconds. Check count, rotation, position and shading in that order, then pick and move on.</li>
+<li><b>Critical thinking:</b> about 45 seconds. Sketch orders and groups on paper; ask what the conclusion needs to be true.</li>
+</ul>
+</div>
+</section>
+
+<section id="run" hidden>
+<div class="top">
+<div class="tl"><span id="rsec"></span><span id="rpos"></span><span id="rtime"></span></div>
+<div class="track"><i id="rfill"></i></div>
+</div>
+<div id="stim"></div>
+<p class="pre" id="pre"></p>
+<div id="q"></div>
+<div class="opts" id="opts" role="radiogroup" aria-labelledby="q"></div>
+<div class="act"><button id="skip">Skip</button><button id="next" class="pri" disabled>Next</button></div>
+<p class="note">No going back, as in the real test. Keys 1 to 4 pick an answer, Enter goes on.</p>
+<div class="act" style="justify-content:flex-start"><button id="quit">End section now</button></div>
+</section>
+
+<section id="brk" hidden>
+<div class="brk" id="brkBox"></div>
+</section>
+
+<section id="res" hidden>
+<h2 style="margin-top:24px;font-size:28px" id="resTitle">Your results</h2>
+<div class="scores" id="scores"></div>
+<div id="review"></div>
+<div class="act" style="justify-content:flex-start" id="resAct"></div>
+</section>
+</main>
+
+<script>
+{
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fN=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
+const fI=n=>Math.round(n).toLocaleString('en-US');
+const fP=n=>n.toFixed(1)+'%';
+const f$=n=>'$'+Math.round(n).toLocaleString('en-US');
+const f$2=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function mcq(c,w){const seen=new Set([c]),out=[];for(const x of w){if(!seen.has(x)){seen.add(x);out.push(x)}if(out.length===3)break}const o=shuffle([c,...out]);return{opts:o,a:o.indexOf(c)}}
+function numW(v,f,ex=[]){const out=ex.map(f);for(const m of shuffle([.75,.8,.85,.9,1.1,1.15,1.2,1.25,1.3,.7]))out.push(f(v*m));for(const x of shuffle([1.5,-1.5,3,-3,5,-5,8]))out.push(f(v+x));return out}
+
+/* ---------- numerical ---------- */
+function ds1(){
+ const regs=shuffle(['North','South','East','West','Central']).slice(0,3);let d,tot;
+ do{d=regs.map(()=>[0,0,0,0].map(()=>R(20,90)*10));tot=d.map(r=>r.reduce((a,b)=>a+b));}while(new Set(tot).size<3||d.some(r=>r[0]===r[3]));
+ const price=regs.map(()=>R(6,24));
+ const stim=`<p class="cap">Units sold by region, 2026</p><div class="scroll"><table><thead><tr><th>Region</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Price</th></tr></thead><tbody>${regs.map((r,i)=>`<tr><td>${r}</td>${d[i].map(v=>`<td>${fI(v)}</td>`).join('')}<td>$${price[i]}</td></tr>`).join('')}</tbody></table></div>`;
+ const g=[
+  ()=>{const i=R(0,2),a=d[i][0],b=d[i][3],v=(b-a)/a*100;return{q:`By what percentage did ${regs[i]}'s units change from Q1 to Q4?`,...mcq(fP(v),numW(v,fP,[(b-a)/b*100])),ex:`(${fI(b)} − ${fI(a)}) ÷ ${fI(a)} = ${fP(v)}.`}},
+  ()=>{const i=R(0,2),v=tot[i]*price[i];return{q:`What was ${regs[i]}'s total revenue for the year?`,...mcq(f$(v),numW(v,f$,[d[i][3]*4*price[i]])),ex:`${fI(tot[i])} units × $${price[i]} = ${f$(v)}.`}},
+  ()=>{const i=R(0,2),qi=R(0,3),s=d.reduce((a,r)=>a+r[qi],0),v=d[i][qi]/s*100;return{q:`What share of all Q${qi+1} units came from ${regs[i]}?`,...mcq(fP(v),numW(v,fP,[d[(i+1)%3][qi]/s*100])),ex:`${fI(d[i][qi])} ÷ ${fI(s)} = ${fP(v)}.`}},
+  ()=>{const m=tot.indexOf(Math.max(...tot));return{q:'Which region sold the most units over the whole year?',opts:[...regs,'They sold the same'],a:m,ex:`Yearly totals: ${regs.map((r,i)=>r+' '+fI(tot[i])).join(', ')}.`}},
+  ()=>{const i=R(0,2),v=tot[i]/4;return{q:`What was ${regs[i]}'s average number of units per quarter?`,...mcq(fN(v),numW(v,fN,[tot[i]/3])),ex:`${fI(tot[i])} ÷ 4 = ${fN(v)}.`}},
+  ()=>{const i=R(0,2),p=pick([5,10,15,20,25]),v=d[i][3]*(1+p/100);return{q:`If ${regs[i]}'s units grow ${p}% from Q4 to the next quarter, how many units will it sell then?`,...mcq(fN(v),numW(v,fN,[d[i][3]+p,d[i][0]*(1+p/100)])),ex:`${fI(d[i][3])} × ${1+p/100} = ${fN(v)}.`}}
+ ];
+ return shuffle(g).slice(0,4).map(f=>({stim,...f()}));
+}
+function ds2(){
+ const M=['Jan','Feb','Mar','Apr','May','Jun'];let v,inc,mx;
+ do{v=M.map(()=>R(20,95));inc=v.slice(1).map((x,i)=>x-v[i]);mx=Math.max(...inc)}while(mx<=0||inc.filter(x=>x===mx).length>1);
+ const W=360,H=200,bw=34,gap=(W-40)/6;
+ const bars=v.map((x,i)=>{const h=x/100*(H-55),X=30+i*gap+(gap-bw)/2,Y=H-25-h;return`<rect x="${X.toFixed(1)}" y="${Y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="var(--em)"/><text x="${(X+bw/2).toFixed(1)}" y="${(Y-5).toFixed(1)}" text-anchor="middle" class="sv">${x}</text><text x="${(X+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" class="sl">${M[i]}</text>`}).join('');
+ const stim=`<p class="cap">New app sign-ups per month (thousands)</p><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sign-ups by month: ${M.map((m,i)=>m+' '+v[i]).join(', ')}"><line x1="25" y1="${H-25}" x2="${W-5}" y2="${H-25}" stroke="currentColor"/>${bars}</svg>`;
+ const tot=v.reduce((a,b)=>a+b);
+ const g=[
+  ()=>{const k=inc.indexOf(mx)+1,o=shuffle([k,...shuffle([1,2,3,4,5].filter(x=>x!==k)).slice(0,3)]);return{q:'Which month had the largest increase in sign-ups over the month before?',opts:o.map(i=>M[i]),a:o.indexOf(k),ex:`${M[k]} rose by ${mx} thousand over ${M[k-1]}, the biggest jump.`}},
+  ()=>({q:'How many sign-ups (thousands) were there from January to June in total?',...mcq(fI(tot),[fI(tot-v[5]),fI(tot+v[0]),fI(tot-10),fI(tot+10),fI(tot+20)]),ex:`${v.join(' + ')} = ${fI(tot)}.`}),
+  ()=>{let i,j;do{i=R(0,4);j=R(i+1,5)}while(v[i]===v[j]);const x=(v[j]-v[i])/v[i]*100;return{q:`By what percentage did sign-ups change from ${M[i]} to ${M[j]}?`,...mcq(fP(x),numW(x,fP,[(v[j]-v[i])/v[j]*100])),ex:`(${v[j]} − ${v[i]}) ÷ ${v[i]} = ${fP(x)}.`}},
+  ()=>{const i=R(0,5),x=v[i]/tot*100;return{q:`What share of all January to June sign-ups came in ${M[i]}?`,...mcq(fP(x),numW(x,fP)),ex:`${v[i]} ÷ ${tot} = ${fP(x)}.`}},
+  ()=>{const s=v[3]+v[4]+v[5],x=s/3;return{q:'What was the average number of monthly sign-ups (thousands) from April to June?',...mcq(fN(x),numW(x,fN,[tot/6])),ex:`(${v[3]} + ${v[4]} + ${v[5]}) ÷ 3 = ${fN(x)}.`}}
+ ];
+ return shuffle(g).slice(0,4).map(f=>({stim,...f()}));
+}
+function ds3(){
+ const g=[
+  ()=>{const p=R(40,200),d=pick([10,15,20,25]),t=pick([5,8,10]),v=p*(1-d/100)*(1+t/100);return{q:`A jacket costs $${p}. It is reduced by ${d}%, then ${t}% sales tax is added to the reduced price. What is the final price?`,...mcq(f$2(v),[f$2(p*(1-(d-t)/100)),f$2(p*(1-d/100)),f$2(v+2),f$2(v-2),f$2(v*1.05)]),ex:`$${p} × ${(1-d/100).toFixed(2)} × ${(1+t/100).toFixed(2)} = ${f$2(v)}.`}},
+  ()=>{let n,d,m;do{n=pick([4,6,8,10,12]);d=pick([6,8,9,10,12,15]);m=R(2,16)}while(m===n||(n*d)%m);const v=n*d/m;return{q:`${n} people can finish a job in ${d} days. Working at the same rate, how many days would ${m} people take?`,...mcq(fN(v),[fN(d*m/n),fN(v+1),fN(v+2),fN(v-1),fN(v+3)].filter(x=>parseFloat(x)>0)),ex:`The job is ${n} × ${d} = ${n*d} person-days, and ${n*d} ÷ ${m} = ${fN(v)}.`}},
+  ()=>{const r=R(105,125)/100,a=R(20,90)*10,v=a*r;return{q:`The exchange rate is 1 EUR = ${r.toFixed(2)} USD. How many US dollars is ${fI(a)} EUR, to the nearest dollar?`,...mcq(f$(v),[f$(a/r),f$(v+10),f$(v-10),f$(a*(r+.1))]),ex:`${fI(a)} × ${r.toFixed(2)} = ${f$(v)}.`}},
+  ()=>{let a,b;do{a=R(1,4);b=R(2,5)}while(a===b);const k=pick([200,300,400,500,600]),tot=(a+b)*k,v=b*k;return{q:`A profit of ${f$(tot)} is shared between Anh and Binh in the ratio ${a}:${b}. How much does Binh get?`,...mcq(f$(v),[f$(a*k),f$(tot/2),f$(v+k),f$(v-k/2)]),ex:`One part is ${f$(tot)} ÷ ${a+b} = ${f$(k)}, so Binh gets ${b} × ${f$(k)} = ${f$(v)}.`}},
+  ()=>{const t=R(0,3);let s,v,ex;
+   if(t===0){const a=R(2,20),k=R(3,9);s=[0,1,2,3,4].map(i=>a+i*k);v=a+5*k;ex=`Add ${k} each time.`}
+   else if(t===1){const a=R(2,5);s=[0,1,2,3,4].map(i=>a*2**i);v=a*32;ex='Each number doubles.'}
+   else if(t===2){s=[R(1,10)];for(let i=1;i<5;i++)s.push(s[i-1]+i*2);v=s[4]+10;ex='The gaps grow by 2 each time: 2, 4, 6, 8, then 10.'}
+   else{s=[R(10,30)];for(let i=1;i<5;i++)s.push(i%2?s[i-1]+5:s[i-1]-2);v=s[4]+5;ex='The steps alternate: add 5, then subtract 2.'}
+   return{q:`What number comes next? ${s.join(', ')}, ?`,...mcq(String(v),[v+1,v-1,v+2,v-2,v+5].map(String)),ex}}
+ ];
+ return shuffle(g).slice(0,4).map(f=>({stim:'',...f()}));
+}
+const genNum=()=>[...ds1(),...ds2(),...ds3()];
+
+/* ---------- abstract ---------- */
+const AT=['sides','rot','fill','dots','mark'];
+const MP=[[7,7],[50,7],[93,7],[93,50],[93,93],[50,93],[7,93],[7,50]];
+function frame(s){
+ const cx=50,cy=44,r=24,f=s.fill?'currentColor':'none',hc=s.fill?'var(--bg)':'currentColor';
+ let sh;
+ if(s.sides===0)sh=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="currentColor" stroke-width="2.5"/>`;
+ else{const p=[...Array(s.sides)].map((_,i)=>{const t=2*Math.PI*i/s.sides;return(cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1)}).join(' ');sh=`<polygon points="${p}" fill="${f}" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`}
+ const t=s.rot*Math.PI/180,hx=(cx+10*Math.sin(t)).toFixed(1),hy=(cy-10*Math.cos(t)).toFixed(1);
+ const hand=`<line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="${hc}" stroke-width="3" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="2.6" fill="${hc}"/>`;
+ const x0=50-(s.dots-1)*4;let dots='';for(let i=0;i<s.dots;i++)dots+=`<circle cx="${(x0+i*8).toFixed(1)}" cy="81" r="2.8" fill="currentColor"/>`;
+ const [mx,my]=MP[s.mark];
+ return`<svg class="fr" viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="6" fill="none" stroke="var(--ln)" stroke-width="2"/>${sh}${hand}${dots}<rect x="${mx-3.5}" y="${my-3.5}" width="7" height="7" fill="var(--em)"/></svg>`;
+}
+function absItem(n,h){
+ const nv=h?(n<15?2:n<35?3:4):(n<15?1:n<35?2:3),vary=shuffle(AT).slice(0,nv),ru={};
+ const ANG=[0,45,90,135,180,225,270,315];
+ const base={sides:pick([0,3,4,5,6]),rot:pick(ANG),fill:R(0,1),dots:R(0,3),mark:R(0,7)};
+ for(const a of vary){
+  const alt=h&&['rot','dots','mark'].includes(a)&&Math.random()<.4;
+  if(a==='sides')ru.sides=Math.random()<.5?{s0:R(3,4),k:1}:{s0:R(7,8),k:-1};
+  if(a==='rot')ru.rot={s0:base.rot,k:pick([45,90,-45,-90,135]),alt,b:pick(ANG)};
+  if(a==='fill')ru.fill={p:pick([[0,1],[1,0],[1,0,0],[0,1,1]])};
+  if(a==='dots'){if(alt){const k=pick([1,2]);ru.dots={s0:R(0,9-2*k),k,alt,b:R(0,9)}}else{const k=pick([1,2,-1]);ru.dots={s0:k>0?R(0,9-4*k):R(4,9),k}}}
+  if(a==='mark')ru.mark={s0:base.mark,k:pick([1,2,-1,3]),alt,b:R(0,7)};
+ }
+ const md=(x,m)=>((x%m)+m)%m;
+ const val=(a,t)=>{const r=ru[a];if(!r)return base[a];if(r.alt)return t%2?r.b:r.s0+r.k*t/2;return r.s0+r.k*t};
+ const st=t=>({sides:val('sides',t),rot:md(val('rot',t),360),fill:ru.fill?ru.fill.p[t%ru.fill.p.length]:base.fill,dots:val('dots',t),mark:md(val('mark',t),8)});
+ const fix=x=>({...x,rot:md(x.rot,360),mark:md(x.mark,8)});
+ const ans=st(4),key=s=>JSON.stringify(s),c=[],prev=st(3);
+ for(const a of vary){
+  const r=ru[a];
+  c.push({...ans,[a]:prev[a]});
+  if(r&&r.alt){c.push(fix({...ans,[a]:r.s0+r.k*4}),fix({...ans,[a]:r.s0+r.k}),fix({...ans,[a]:r.s0+r.k*3}))}
+  if(a==='rot')c.push({...ans,rot:(ans.rot+180)%360},fix({...ans,rot:ans.rot+r.k}));
+  if(a==='sides')c.push({...ans,sides:ans.sides+r.k});
+  if(a==='fill')c.push({...ans,fill:1-ans.fill});
+  if(a==='dots')c.push({...ans,dots:ans.dots>=9?ans.dots-1:ans.dots+1});
+  if(a==='mark')c.push({...ans,mark:(ans.mark+4)%8},fix({...ans,mark:ans.mark+r.k}));
+ }
+ for(const a of shuffle(AT.filter(a=>!vary.includes(a))).slice(0,2)){const x={...ans};if(a==='sides')x.sides=x.sides===4?5:4;if(a==='rot')x.rot=(x.rot+90)%360;if(a==='fill')x.fill=1-x.fill;if(a==='dots')x.dots=x.dots===0?1:x.dots-1;if(a==='mark')x.mark=(x.mark+2)%8;c.push(x)}
+ const seen=new Set([key(ans)]),w=[];
+ for(const x of shuffle(c)){if(x.sides!==0&&(x.sides<3||x.sides>8))continue;if(x.dots<0||x.dots>9)continue;const k=key(x);if(!seen.has(k)){seen.add(k);w.push(x)}}
+ let gd=0;while(w.length<3&&gd++<80){const x={...ans},a=pick(AT);if(a==='sides')x.sides=pick([0,3,4,5,6,7,8]);if(a==='rot')x.rot=pick(ANG);if(a==='fill')x.fill=1-x.fill;if(a==='dots')x.dots=R(0,9);if(a==='mark')x.mark=R(0,7);const k=key(x);if(!seen.has(k)){seen.add(k);w.push(x)}}
+ const o=shuffle([ans,...w.slice(0,3)]);
+ const ds=[],dir=k=>k>0?'clockwise':'anticlockwise',pl=k=>Math.abs(k)>1?'s':'';
+ if(ru.sides)ds.push(ru.sides.k>0?'the shape gains one side each step':'the shape loses one side each step');
+ if(ru.rot)ds.push(ru.rot.alt?`in frames 1, 3 and 5 the pointer turns ${Math.abs(ru.rot.k)}° ${dir(ru.rot.k)} each time, while frames 2 and 4 keep the same fixed pointer`:`the pointer turns ${Math.abs(ru.rot.k)}° ${dir(ru.rot.k)} each step`);
+ if(ru.fill)ds.push(ru.fill.p.length===2?'the shading switches on and off':'the shading repeats in a cycle of three');
+ if(ru.dots)ds.push(ru.dots.alt?`in frames 1, 3 and 5 the dots go up by ${ru.dots.k} each time, while frames 2 and 4 always show ${ru.dots.b}`:`the dots ${ru.dots.k>0?'go up':'go down'} by ${Math.abs(ru.dots.k)} each step`);
+ if(ru.mark)ds.push(ru.mark.alt?`in frames 1, 3 and 5 the green square moves ${Math.abs(ru.mark.k)} place${pl(ru.mark.k)} ${dir(ru.mark.k)} each time, while frames 2 and 4 keep it in the same spot`:`the green square moves ${Math.abs(ru.mark.k)} place${pl(ru.mark.k)} ${dir(ru.mark.k)} around the edge`);
+ const ex=ds.join('; ')+'. Everything else stays the same.';
+ return{abs:true,seq:[0,1,2,3].map(st),opts:o,a:o.indexOf(ans),q:'Which figure comes next?',ex:ex.charAt(0).toUpperCase()+ex.slice(1)};
+}
+const genAbs=h=>[...Array(50)].map((_,i)=>absItem(i,h));
+
+/* ---------- verbal ---------- */
+const PASS=[
+ {t:'Remote work policies vary widely between companies. A 2025 survey of 500 tech firms in Southeast Asia found that 62% offered at least two remote days per week, up from 48% in 2023. Firms that offered remote days reported lower staff turnover on average, although the survey did not establish whether remote work caused the difference. Smaller firms, those with fewer than 100 employees, were more likely than larger firms to offer fully remote roles.',
+  s:[['More than half of the firms surveyed in 2025 offered at least two remote days a week.','T','62% is more than half.'],['Offering remote days causes lower staff turnover.','C','The survey says it did not establish cause.'],['Larger firms were more likely than smaller firms to offer fully remote roles.','F','The passage says smaller firms were more likely.']]},
+ {t:'Lithium-ion batteries lose capacity over time, a process known as degradation. Degradation speeds up when batteries are kept at high temperatures or regularly charged to 100%. For this reason, many electric vehicle makers recommend charging daily to around 80% and saving full charges for long trips. Recycling can recover most of the lithium, cobalt and nickel, but in 2024 only a small share of used batteries worldwide were recycled, largely because collection systems were not yet in place.',
+  s:[['Keeping a battery at a high temperature slows its degradation.','F','Heat speeds degradation up.'],['Every electric vehicle maker recommends charging to about 80% each day.','C','The passage says many makers, which neither confirms nor rules out all.'],['A lack of collection systems was a main reason few batteries were recycled in 2024.','T','"Largely because collection systems were not yet in place."']]},
+ {t:'A city transport authority introduced contactless card payments on its buses in March. In the first three months, contactless payments made up 35% of fares, while the rest were paid in cash or with prepaid passes. The authority had expected the share to reach 50% within those three months, so it now plans a publicity campaign. Cash fares will remain available for now, although the authority has said it will review this next year.',
+  s:[['Most bus fares in the first three months were not paid by contactless card.','T','65% were paid another way.'],['Cash fares will be withdrawn next year.','C','The authority will only review cash fares; the result is not stated.'],['The authority\'s target for the first three months was met.','F','It expected 50% and got 35%.']]},
+ {t:'Researchers followed 2,000 office workers for a year. Those who slept fewer than six hours a night took, on average, twice as many sick days as those who slept seven to eight hours. The researchers cautioned that people with existing health problems may both sleep less and take more sick days. The study did not include shift workers.',
+  s:[['Sleeping fewer than six hours a night causes people to take more sick days.','C','The researchers warn another factor may explain the link.'],['The study included night-shift nurses.','F','Shift workers were not included.'],['On average, people sleeping seven to eight hours took fewer sick days than those sleeping under six.','T','The short sleepers took twice as many.']]},
+ {t:'The city library extended its weekend opening hours in January. Saturday visitor numbers rose by 18% compared with the previous year, while Sunday numbers stayed flat. The library also started a free coding club for teenagers on Saturday mornings, which now has a waiting list. Staff costs rose because of the longer hours, and the library has applied for a grant to cover them.',
+  s:[['Saturday visitor numbers rose because of the coding club.','C','Longer hours and the club both changed; the cause is not stated.'],['Sunday visitor numbers fell compared with the previous year.','F','They stayed flat.'],['The longer opening hours increased the library\'s staff costs.','T','Stated directly.']]},
+ {t:'Arabica and robusta are the two most widely grown coffee species. Robusta plants tolerate heat and disease better and produce more beans per plant, while arabica is generally valued for a milder, more complex flavour. Robusta beans contain roughly twice as much caffeine as arabica beans. Because of their hardiness, robusta plants can be grown at lower altitudes.',
+  s:[['Robusta beans contain more caffeine than arabica beans.','T','Roughly twice as much.'],['Arabica plants produce more beans per plant than robusta plants.','F','Robusta produces more beans per plant.'],['Most of the world\'s coffee is arabica.','C','The passage gives no production shares.']]}
+];
+const WORD=[
+ {q:'Pen is to writer as brush is to …',o:['painter','canvas','colour','frame'],ex:'A writer works with a pen; a painter works with a brush.'},
+ {q:'Which word is closest in meaning to METICULOUS?',o:['careful','careless','quick','generous'],ex:'Meticulous means very careful about detail.'},
+ {q:'Which word is most nearly opposite to SCARCE?',o:['abundant','rare','costly','empty'],ex:'Scarce means in short supply; abundant means plentiful.'},
+ {q:'Thermometer is to temperature as scale is to …',o:['weight','length','music','height'],ex:'A thermometer measures temperature; a scale measures weight.'},
+ {q:'Which word is closest in meaning to CANDID?',o:['frank','hidden','sweet','cautious'],ex:'Candid means open and honest, like frank.'},
+ {q:'Which word is most nearly opposite to EXPAND?',o:['contract','grow','spread','extend'],ex:'The others all mean getting larger.'},
+ {q:'Hour is to day as month is to …',o:['year','week','minute','calendar'],ex:'A day is made of hours; a year is made of months.'},
+ {q:'Which word does not belong? apple, banana, carrot, mango',o:['carrot','apple','banana','mango'],ex:'The others are fruits; a carrot is a vegetable.'},
+ {q:'Which word is most nearly opposite to RELUCTANT?',o:['eager','slow','unwilling','quiet'],ex:'Reluctant means unwilling; eager is the opposite.'},
+ {q:'Author is to novel as composer is to …',o:['symphony','piano','orchestra','singer'],ex:'An author creates a novel; a composer creates a symphony.'}
+];
+function genVerb(){
+ const ws=shuffle(WORD).slice(0,6).map(w=>{const o=shuffle(w.o);return{stim:'',q:w.q,opts:o,a:o.indexOf(w.o[0]),ex:w.ex}});
+ const ps=[];for(const p of shuffle(PASS).slice(0,3))for(const [s,a,ex] of p.s)ps.push({stim:`<div class="pass">${p.t}</div>`,pre:'Based only on the passage, is this statement true, false, or can you not say?',q:`"${s}"`,opts:['True','False','Cannot say'],a:'TFC'.indexOf(a),ex});
+ return[...ws,...ps];
+}
+
+/* ---------- critical thinking ---------- */
+const CT=[
+ {q:'"Our cafe\'s sales dropped after we raised prices, so we should lower prices again." Which assumption does this argument rely on?',o:['The price rise caused the drop in sales.','Competitors lowered their prices.','Customers prefer tea to coffee.','Sales will never recover.'],ex:'Lowering prices only fixes sales if the price rise caused the drop.'},
+ {q:'All interns at the company take the safety course. Minh is an intern. Which must be true?',o:['Minh takes the safety course.','Everyone who takes the safety course is an intern.','Minh works on the safety team.','Only interns take the safety course.'],ex:'Minh is in a group that all take the course. The other options reverse the rule.'},
+ {q:'Some engineers are managers. All managers attend the Monday meeting. Which must be true?',o:['Some engineers attend the Monday meeting.','All engineers attend the Monday meeting.','No engineers attend the Monday meeting.','Everyone at the Monday meeting is a manager.'],ex:'The engineers who are managers must attend.'},
+ {q:'"Daily users rose 15% in the month after a new feature launched, so the feature caused the growth." Which statement most strengthens this argument?',o:['Nothing else changed that month, such as marketing or the season.','The feature was expensive to build.','Users rated the feature 4 stars out of 5.','Competing apps also grew 15% that month.'],ex:'Ruling out other causes supports the feature as the cause. The last option weakens it.'},
+ {q:'"Students who use flashcards score higher on exams, so flashcards improve exam scores." Which statement most weakens this argument?',o:['Students who use flashcards also tend to study more hours overall.','Flashcards are cheap to make.','Some teachers recommend flashcards.','Flashcards can be used on a phone.'],ex:'Extra study time could explain the higher scores instead.'},
+ {q:'Lan finished before Huy. Khoa finished after Huy. Mai finished before Lan. Who finished last?',o:['Khoa','Huy','Lan','Mai'],ex:'The order is Mai, Lan, Huy, Khoa.'},
+ {q:'If it rains, the match is cancelled. The match was not cancelled. What follows?',o:['It did not rain.','It rained.','The match was moved indoors.','Nothing can be concluded.'],ex:'Rain would have cancelled it, so it cannot have rained.'},
+ {q:'If the server is overloaded, the page loads slowly. The page is loading slowly. What follows?',o:['We cannot tell whether the server is overloaded.','The server is overloaded.','The server is not overloaded.','The page will stop loading.'],ex:'A slow page can have other causes, so overload does not follow.'},
+ {q:'Five people sit in seats 1 to 5, left to right. C is in seat 1. D sits next to C. A sits next to D. B sits directly to the right of A. Who is in seat 3?',o:['A','B','D','E'],ex:'C 1, D 2, A 3, B 4, so E is in seat 5.'},
+ {q:'Ice cream sales and swimming accidents both rise in summer. A reporter concludes that eating ice cream causes swimming accidents. What is the best reply?',o:['Hot weather probably drives both, so one need not cause the other.','The figures must be wrong.','Ice cream is safe to eat before swimming.','Swimming accidents cause people to buy ice cream.'],ex:'A shared cause can make two things rise together.'},
+ {q:'Every project that missed its deadline last year lacked a test plan. Project X ran last year and had a test plan. What follows?',o:['Project X did not miss its deadline.','Project X missed its deadline.','Every project with a test plan finished early.','Nothing can be concluded about Project X.'],ex:'Had X missed its deadline, it would have lacked a test plan. It had one.'},
+ {q:'If a candidate has a referral, they skip the phone screen. Tam has no referral. What follows?',o:['We cannot tell whether Tam skips the phone screen.','Tam must do the phone screen.','Tam skips the phone screen.','Tam will not be hired.'],ex:'The rule only covers people with a referral; Tam might skip for another reason.'},
+ {q:'"We should move our servers to Region Y, because it has the lowest price per hour." Which assumption does this rely on?',o:['Price per hour is the main factor that matters in the choice.','Region Y is the closest to our users.','Other regions will raise their prices.','Our servers are already in Region Y.'],ex:'The argument only works if price outweighs things like speed or reliability.'},
+ {q:'"Everyone in my class uses this app, so it must be the best one." What is the main flaw?',o:['It treats popularity as proof of quality.','It attacks the person making the claim.','It confuses cause and effect.','It relies on too many statistics.'],ex:'Being widely used does not show something is best.'},
+ {q:'Most people on the sales team speak Japanese. Hoa is on the sales team. Which must be true?',o:['Hoa may or may not speak Japanese.','Hoa speaks Japanese.','Hoa does not speak Japanese.','Most Japanese speakers are on the sales team.'],ex:'"Most" leaves room for exceptions, so nothing definite follows.'},
+ {q:'Four meetings fill Monday to Thursday, one a day. Hiring is on Thursday. Design is the day right after Budget. Review is not on Monday. Which meeting is on Wednesday?',o:['Review','Design','Budget','Hiring'],ex:'Review cannot be Monday and Design needs Budget the day before, so Budget Mon, Design Tue, Review Wed.'},
+ {q:'"Traffic accidents fell 20% the year after the city opened new bike lanes, so the lanes made roads safer." Which statement most weakens this?',o:['Accidents fell by about 20% in nearby cities with no new bike lanes.','More people now cycle to work.','The bike lanes cost less than planned.','Drivers say they like the bike lanes.'],ex:'If the same fall happened without bike lanes, something else likely caused it.'},
+ {q:'Passing the final exam is necessary to graduate. Which must be true?',o:['Anyone who graduated passed the final exam.','Anyone who passed the final exam graduated.','Failing the final exam is the only way not to graduate.','Most students pass the final exam.'],ex:'Necessary means every graduate passed it, not that passing is enough.'},
+ {q:'In a group of 30 students, 18 study French and 15 study German. Every student studies at least one. How many study both?',o:['3','33','12','15'],ex:'18 + 15 = 33, which is 3 more than 30, so 3 are counted twice.'},
+ {q:'"Remote teams that hold a weekly video call report higher trust. Our team has low trust, so a weekly call will raise it." What is the main weakness?',o:['It assumes the calls cause trust, when trusting teams may simply choose to hold calls.','It relies on a single team.','It ignores the cost of video software.','It assumes all teams are remote.'],ex:'A link between two things does not show which causes which.'},
+ {q:'No reptiles have fur. All snakes are reptiles. Which must be true?',o:['No snakes have fur.','Some snakes have fur.','All animals without fur are reptiles.','Some reptiles are not snakes.'],ex:'Snakes are inside the reptile group, which has no fur. The last option may be true in life but does not follow from the two statements.'},
+ {q:'Mai is taller than Lan. Huy is shorter than Lan. Khoa is taller than Mai. Who is the shortest?',o:['Huy','Lan','Mai','Khoa'],ex:'Khoa > Mai > Lan > Huy.'}
+];
+const genCT=()=>shuffle(CT).slice(0,16).map(c=>{const o=shuffle(c.o);return{stim:'',q:c.q,opts:o,a:o.indexOf(c.o[0]),ex:c.ex}});
+
+/* ---------- HARD MODE ---------- */
+const numT=(v,f,ex=[])=>{const out=ex.map(f);for(const m of shuffle([.92,.94,.96,.97,1.03,1.04,1.06,1.08]))out.push(f(v*m));for(const x of shuffle([1.5,-1.5,3,-3,5,-5,8]))out.push(f(v+x));return out};
+const fPP=n=>(n>=0?'+':'−')+Math.abs(n).toFixed(1)+' points';
+const f2=n=>n.toFixed(2)+'%';
+function chart(v,M,title){const W=360,H=200,bw=34,gap=(W-40)/6;
+ const bars=v.map((x,i)=>{const h=x/100*(H-55),X=30+i*gap+(gap-bw)/2,Y=H-25-h;return`<rect x="${X.toFixed(1)}" y="${Y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="var(--em)"/><text x="${(X+bw/2).toFixed(1)}" y="${(Y-5).toFixed(1)}" text-anchor="middle" class="sv">${x}</text><text x="${(X+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" class="sl">${M[i]}</text>`}).join('');
+ return`<p class="cap">${title}</p><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}: ${M.map((m,i)=>m+' '+v[i]).join(', ')}"><line x1="25" y1="${H-25}" x2="${W-5}" y2="${H-25}" stroke="currentColor"/>${bars}</svg>`}
+function hd1(){
+ const regs=shuffle(['North','South','East','West','Central']).slice(0,3);let d,tot,pr;
+ do{d=regs.map(()=>[0,0,0,0].map(()=>R(20,90)*10));tot=d.map(r=>r.reduce((a,b)=>a+b))}while(new Set(tot).size<3||d.some(r=>r[0]===r[3]));
+ do{pr=[0,0,0,0].map(()=>R(20,40)/2)}while(pr[0]===pr[3]);
+ const qt=[0,1,2,3].map(q=>d.reduce((a,r)=>a+r[q],0));
+ const stim=`<p class="cap">Table 1: Units sold by region</p><div class="scroll"><table><thead><tr><th>Region</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead><tbody>${regs.map((r,i)=>`<tr><td>${r}</td>${d[i].map(v=>`<td>${fI(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="cap">Table 2: Price per unit in every region (USD)</p><div class="scroll"><table><thead><tr><th></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead><tbody><tr><td>Price</td>${pr.map(p=>`<td>${f$2(p)}</td>`).join('')}</tr></tbody></table></div>`;
+ const rev=(i,q)=>d[i][q]*pr[q];
+ const g=[
+  ()=>{const i=R(0,2),a=rev(i,0),b=rev(i,3),v=(b-a)/a*100,u=(d[i][3]-d[i][0])/d[i][0]*100,p=(pr[3]-pr[0])/pr[0]*100;return{q:`By what percentage did ${regs[i]}'s revenue change from Q1 to Q4?`,...mcq(fP(v),[fP(u),fP(u+p),fP((b-a)/b*100),...numT(v,fP)]),ex:`Q1 revenue ${fI(d[i][0])} × ${f$2(pr[0])} = ${f$(a)}. Q4 revenue ${fI(d[i][3])} × ${f$2(pr[3])} = ${f$(b)}. Change: ${fP(v)}. Units alone changed ${fP(u)}.`}},
+  ()=>{const q=R(0,3),v=qt[q]*pr[q],avg=pr.reduce((a,b)=>a+b)/4;return{q:`What was the total revenue from all three regions in Q${q+1}?`,...mcq(f$(v),[f$(qt[q]*avg),f$(qt[q]*pr[(q+1)%4]),...numT(v,f$)]),ex:`All regions sold ${fI(qt[q])} units × ${f$2(pr[q])} = ${f$(v)}.`}},
+  ()=>{const i=R(0,2),rate=R(105,125)/100,r4=rev(i,3),v=r4*.98/rate,e=n=>'€'+fI(n);return{q:`${regs[i]}'s Q4 revenue is sent to Europe. A 2% fee is taken from the US dollar amount, and the rest is converted at 1 EUR = ${rate.toFixed(2)} USD. How many euros arrive, to the nearest euro?`,...mcq(e(v),[e(r4/rate),e(r4*.98*rate),e(r4/rate*.97),e(v*1.04),e(v*.96)]),ex:`Revenue ${fI(d[i][3])} × ${f$2(pr[3])} = ${f$(r4)}. After the fee: ${f$(r4*.98)}. Divided by ${rate.toFixed(2)}: ${e(v)}.`}},
+  ()=>{let i,s1,s4,v,t=0;do{i=R(0,2);s1=d[i][0]/qt[0]*100;s4=d[i][3]/qt[3]*100;v=s4-s1}while(Math.abs(v)<1&&t++<20);const rel=(s4-s1)/s1*100;return{q:`By how many percentage points did ${regs[i]}'s share of all units change from Q1 to Q4?`,...mcq(fPP(v),[fPP(rel),fPP(-v),fPP(v+1.5),fPP(v-1.5),fPP(v*1.3)]),ex:`Q1 share: ${fI(d[i][0])} ÷ ${fI(qt[0])} = ${s1.toFixed(1)}%. Q4 share: ${fI(d[i][3])} ÷ ${fI(qt[3])} = ${s4.toFixed(1)}%. Difference: ${fPP(v)}. A percentage change of the share (${fPP(rel)}) is a different measure.`}},
+  ()=>{const i=R(0,2),gr=pick([6,8,12,15]),v=d[i][3]*(1+gr/100)**2;return{q:`If ${regs[i]}'s units grow ${gr}% a quarter for two quarters after Q4, how many units will it sell in the second of those quarters?`,...mcq(fN(v),[fN(d[i][3]*(1+2*gr/100)),fN(d[i][3]*(1+gr/100)),...numT(v,fN)]),ex:`${fI(d[i][3])} × ${1+gr/100} × ${1+gr/100} = ${fN(v)}. Growth compounds, so it is more than ${2*gr}% in total.`}},
+  ()=>{const [i,j]=shuffle([0,1,2]),h1=d[i][0]+d[i][1],h2=d[j][2]+d[j][3],v=h1/h2*100;return{q:`${regs[i]}'s first-half units (Q1 + Q2) are what percentage of ${regs[j]}'s second-half units (Q3 + Q4)?`,...mcq(fP(v),[fP(h2/h1*100),fP((d[i][2]+d[i][3])/(d[j][0]+d[j][1])*100),...numT(v,fP)]),ex:`${fI(h1)} ÷ ${fI(h2)} = ${fP(v)}.`}}
+ ];
+ return shuffle(g).slice(0,4).map(f=>({stim,...f()}));
+}
+function hd2(){
+ const M=['Jan','Feb','Mar','Apr','May','Jun'];let v,c,pay,mx,t=0;
+ do{v=M.map(()=>R(20,95));c=M.map(()=>R(4,16)/2);pay=v.map((x,i)=>x*10*c[i]);mx=Math.max(...pay)}while(pay.filter(x=>x===mx).length>1||(pay.indexOf(mx)===v.indexOf(Math.max(...v))&&t++<50));
+ const stim=chart(v,M,'New app sign-ups per month (thousands)')+`<p class="cap">Share of sign-ups who became paying users</p><div class="scroll"><table><thead><tr>${M.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody><tr>${c.map(x=>`<td>${x.toFixed(1)}%</td>`).join('')}</tr></tbody></table></div>`;
+ const g=[
+  ()=>{const i=R(0,5),x=pay[i],j=(i+5)%6;return{q:`How many new paying users came from ${M[i]}'s sign-ups?`,...mcq(fI(x),[fI(v[i]*c[i]),fI(v[i]*10*c[j]),fI(x*10),...numT(x,fI)]),ex:`${v[i]},000 × ${c[i].toFixed(1)}% = ${fI(x)}.`}},
+  ()=>{const k=pay.indexOf(mx),o=shuffle([k,...shuffle([0,1,2,3,4,5].filter(x=>x!==k)).slice(0,3)]);return{q:'Which month produced the most new paying users?',opts:o.map(i=>M[i]),a:o.indexOf(k),ex:`Sign-ups × rate gives: ${M.map((m,i)=>m+' '+fI(pay[i])).join(', ')}.`}},
+  ()=>{const w=(pay[0]+pay[1]+pay[2])/((v[0]+v[1]+v[2])*1000)*100,s=(c[0]+c[1]+c[2])/3;return{q:'What was the overall conversion rate for January to March combined, to two decimal places?',...mcq(f2(w),[f2(s),f2(w+.15),f2(w-.15),f2(w+.3),f2(w*1.1)]),ex:`Paying users ${fI(pay[0]+pay[1]+pay[2])} ÷ sign-ups ${fI((v[0]+v[1]+v[2])*1000)} = ${f2(w)}. The plain average of the three rates (${f2(s)}) ignores that the months had different sign-ups.`}},
+  ()=>{let i,j;do{i=R(0,4);j=R(i+1,5)}while(pay[i]===pay[j]);const x=(pay[j]-pay[i])/pay[i]*100,u=(v[j]-v[i])/v[i]*100;return{q:`By what percentage did new paying users change from ${M[i]} to ${M[j]}?`,...mcq(fP(x),[fP(u),fP((pay[j]-pay[i])/pay[j]*100),...numT(x,fP)]),ex:`${fI(pay[i])} to ${fI(pay[j])}: (${fI(pay[j])} − ${fI(pay[i])}) ÷ ${fI(pay[i])} = ${fP(x)}.`}},
+  ()=>{const gr=pick([10,15,20]),x=v[5]*(1+gr/100)*10*c[5];return{q:`If July sign-ups are ${gr}% above June's and the conversion rate stays at June's level, how many new paying users would July bring?`,...mcq(fI(x),[fI(pay[5]),fI(v[5]*(1+gr/100)*10*c[4]),...numT(x,fI)]),ex:`${v[5]},000 × ${1+gr/100} × ${c[5].toFixed(1)}% = ${fI(x)}.`}}
+ ];
+ return shuffle(g).slice(0,4).map(f=>({stim,...f()}));
+}
+function hd3(){
+ const g=[
+  ()=>{const p=R(40,120)*10,x=p*1.15;return{q:`After a 15% price increase, a laptop costs ${f$2(x)}. What was the price before the increase?`,...mcq(f$2(p),[f$2(x*.85),f$2(x-150),f$2(p*1.02),f$2(p*.98),f$2(x*.87)]),ex:`${f$2(x)} ÷ 1.15 = ${f$2(p)}. Taking 15% off ${f$2(x)} gives ${f$2(x*.85)}, which is too low.`}},
+  ()=>{const p=R(50,250)*2,v=p*.8*.9*1.08;return{q:`A bag costs $${p}. It is reduced by 20%, a further 10% comes off the reduced price at checkout, and then 8% tax is added. What is the final price?`,...mcq(f$2(v),[f$2(p*.7*1.08),f$2(p*.8*.9),f$2(p*(1-.3+.08)),f$2(v*1.02),f$2(v*.98)]),ex:`$${p} × 0.8 × 0.9 × 1.08 = ${f$2(v)}. The two discounts compound to 28% off, not 30%.`}},
+  ()=>{const s1=pick([40,48,60]),t1=pick([.75,1.25,1.5]),s2=pick([30,36,45]),t2=pick([.5,.75,1]),d1=s1*t1,d2=s2*t2,v=(t1+t2)*60,wr=(d1+d2)/((s1+s2)/2)*60;return{q:`A van drives ${fN(d1)} km at ${s1} km/h, then ${fN(d2)} km at ${s2} km/h. How many minutes does the whole trip take?`,...mcq(fN(v),[fN(wr),fN(v+15),fN(v-15),fN(v+10),fN(v+30)]),ex:`${fN(d1)} ÷ ${s1} = ${t1*60} min and ${fN(d2)} ÷ ${s2} = ${t2*60} min, so ${fN(v)} min in total. Averaging the two speeds gives the wrong answer.`}},
+  ()=>{let n1,n2,x1,x2;do{n1=R(8,30);n2=R(8,30);x1=R(55,90);x2=R(55,90)}while(n1===n2||Math.abs(x1-x2)<6);const v=(n1*x1+n2*x2)/(n1+n2),s=(x1+x2)/2;return{q:`Team A has ${n1} people with an average score of ${x1}. Team B has ${n2} people with an average score of ${x2}. What is the average score of all ${n1+n2} people, to one decimal place?`,...mcq(v.toFixed(1),[s.toFixed(1),(v+.6).toFixed(1),(v-.6).toFixed(1),(v+1.2).toFixed(1)]),ex:`(${n1} × ${x1} + ${n2} × ${x2}) ÷ ${n1+n2} = ${v.toFixed(1)}. The plain average ${s.toFixed(1)} ignores team sizes.`}},
+  ()=>{const P=R(10,50)*100,r=pick([4,5,6,8]),v=P*(1+r/100)**3;return{q:`You deposit ${f$(P)} at ${r}% interest a year, compounded yearly. How much is in the account after 3 years, to the nearest dollar?`,...mcq(f$(v),[f$(P*(1+3*r/100)),f$(P*(1+r/100)**2),f$(v+P*r/100),f$(v*1.02)]),ex:`${f$(P)} × ${(1+r/100).toFixed(2)}³ = ${f$(v)}. Simple interest would give only ${f$(P*(1+3*r/100))}.`}},
+  ()=>{const b=R(250,256)*100,s=b+R(3,6)*100,A=pick([5,10,20])*1e6,v=A/s*b,k=n=>fI(Math.round(n/1000)*1000);return{q:`A bank buys US dollars from customers at ${fI(b)} VND and sells them at ${fI(s)} VND. You change ${fI(A)} VND into dollars and straight back. How many VND do you end up with, to the nearest thousand?`,...mcq(k(v),[k(A/b*s),fI(A),k(A-(s-b)*100),k(v*.99)]),ex:`${fI(A)} ÷ ${fI(s)} = $${(A/s).toFixed(2)}, then × ${fI(b)} = about ${k(v)} VND.`}}
+ ];
+ return shuffle(g).slice(0,4).map(f=>({stim:'',...f()}));
+}
+const genNumH=()=>[...hd1(),...hd2(),...hd3()];
+
+const HPASS=[
+ {t:'Between 2019 and 2024, the share of retail payments in the country made by mobile wallet rose from 11% to 38%, while card payments held roughly steady at around a third. Analysts attribute part of the shift to QR-code acceptance among small merchants, which tripled over the period, though they note that the pandemic years make it hard to separate lasting habits from temporary ones. Wallet use remains markedly lower among people over 60, fewer than one in five of whom reported using one at least monthly.',
+  s:[['In 2024, mobile wallets accounted for a larger share of retail payments than cards did.','T','38% against roughly a third.'],['Wider QR-code acceptance was the main reason mobile wallet use grew.','C','Analysts credit it with only part of the shift.'],['Most people over 60 used a mobile wallet at least once a month.','F','Fewer than one in five did.']]},
+ {t:'The company\'s hiring policy states that every applicant for an engineering role must complete a technical interview, and that applicants who already work at the company may skip the initial phone screen. In practice, recruiters also let applicants referred by a current engineer skip the phone screen, although this exception is not written in the policy. Last quarter, the team received 1,200 applications, of which 15% came from internal applicants and a further 10% carried referrals.',
+  s:[['Some applicants can skip the phone screen without departing from the written policy.','T','Internal applicants may skip it under the policy.'],['A referred external applicant may skip the technical interview.','F','Every applicant must complete the technical interview.'],['Last quarter, 300 applicants skipped the phone screen.','C','25% of 1,200 is 300, but the passage does not say all of them actually skipped it, or that the referrals came from engineers.']]},
+ {t:'A six-month trial of a four-day working week ran at 40 companies. Participating firms kept pay unchanged and asked staff to complete their usual work in fewer hours. By the end, 34 firms chose to continue the arrangement. Average revenue across the firms rose slightly compared with the same period a year earlier, but the organisers noted that firms joined voluntarily, so they may have been unusually well suited to a shorter week.',
+  s:[['Most of the companies in the trial chose to keep the four-day week.','T','34 of 40 continued.'],['A four-day week would raise revenue at most companies.','C','The firms may not be typical, and the revenue rise is not shown to be caused by the trial.'],['Staff in the trial had their pay cut in line with the shorter week.','F','Pay was kept unchanged.']]},
+ {t:'Mangrove forests store more carbon per hectare than most tropical forests on land, much of it in the waterlogged soil beneath them, where dead plant matter decays slowly. When mangroves are cleared, typically for shrimp farms or coastal development, much of this soil carbon can be released over the following years. Restoration projects have planted mangroves on thousands of hectares, but survival rates have often been low where seedlings were planted in places that tides do not regularly reach.',
+  s:[['Dead plant matter decays quickly in mangrove soil.','F','It decays slowly.'],['Shrimp farming is the leading cause of mangrove loss worldwide.','C','It is named as a typical cause alongside development; no ranking is given.'],['Planting location has affected how many restored mangrove seedlings survive.','T','Survival was often low where tides did not regularly reach.']]},
+ {t:'The city museum has offered free entry on the first Sunday of each month for two years. Attendance on free Sundays has averaged three times that of other Sundays, while total monthly attendance has risen by 12% since the scheme began. A survey found that a third of free-Sunday visitors had never been to the museum before. The museum shop reports that spending per visitor on free Sundays is about half that on paid days.',
+  s:[['Total monthly attendance has tripled since the scheme began.','F','It rose by 12%; it is free Sundays that see three times the visitors of other Sundays.'],['Most free-Sunday visitors in the survey had been to the museum before.','T','Only a third were first-timers, so two thirds had been before.'],['The free Sundays are the main reason total attendance rose.','C','The passage does not say what caused the 12% rise.']]},
+ {t:'Employees who travel for work must book flights through the company portal, unless they find a fare elsewhere that is at least 20% cheaper, in which case they may book directly but must keep the receipt. Business-class seats are allowed only on flights longer than eight hours. Last year, around a quarter of the company\'s flights were booked outside the portal.',
+  s:[['An employee may book business class on a five-hour flight if the fare is 20% cheaper elsewhere.','F','Business class is only for flights over eight hours, whatever the price.'],['Around a quarter of last year\'s flights were at least 20% cheaper outside the portal.','C','Some direct bookings may have broken the rule; the passage does not say.'],['Under the policy, an employee who books a flight directly must keep the receipt.','T','Direct booking is allowed only under the exception, which requires the receipt.']]}
+];
+const HWORD=[
+ {q:'Which word is closest in meaning to EPHEMERAL?',o:['short-lived','ethereal','eternal','delicate'],ex:'Ephemeral means lasting a very short time.'},
+ {q:'Which word is most nearly opposite to TACITURN?',o:['talkative','silent','rude','cheerful'],ex:'Taciturn means saying little.'},
+ {q:'Prologue is to novel as overture is to …',o:['opera','curtain','conductor','finale'],ex:'Both open the larger work.'},
+ {q:'Which word is closest in meaning to PRAGMATIC?',o:['practical','stubborn','theoretical','cautious'],ex:'Pragmatic means dealing with things in a practical way.'},
+ {q:'Which word is most nearly opposite to MAGNANIMOUS?',o:['petty','generous','modest','timid'],ex:'Magnanimous means generous and forgiving; petty is the opposite.'},
+ {q:'Drought is to rain as famine is to …',o:['food','hunger','crop','desert'],ex:'A drought is a lack of rain; a famine is a lack of food.'},
+ {q:'Which word is closest in meaning to MITIGATE?',o:['lessen','worsen','avoid','measure'],ex:'To mitigate is to make less severe.'},
+ {q:'Which word is most nearly opposite to AMBIGUOUS?',o:['explicit','vague','complex','honest'],ex:'Ambiguous means open to more than one meaning; explicit means clearly stated.'},
+ {q:'Sculptor is to chisel as surgeon is to …',o:['scalpel','hospital','patient','operation'],ex:'Each is the main tool of the person.'},
+ {q:'Which word does not belong? bolster, reinforce, undermine, fortify',o:['undermine','bolster','reinforce','fortify'],ex:'The others mean to strengthen; undermine means to weaken.'},
+ {q:'Cartographer is to map as lexicographer is to …',o:['dictionary','letter','language','novel'],ex:'A cartographer makes maps; a lexicographer makes dictionaries.'},
+ {q:'Which word is closest in meaning to OBSOLETE?',o:['outdated','broken','unusual','hidden'],ex:'Obsolete means no longer in use.'}
+];
+function genVerbH(){
+ const ws=shuffle(HWORD).slice(0,6).map(w=>{const o=shuffle(w.o);return{stim:'',q:w.q,opts:o,a:o.indexOf(w.o[0]),ex:w.ex}});
+ const ps=[];for(const p of shuffle(HPASS).slice(0,3))for(const [s,a,ex] of p.s)ps.push({stim:`<div class="pass">${p.t}</div>`,pre:'Based only on the passage, is this statement true, false, or can you not say?',q:`"${s}"`,opts:['True','False','Cannot say'],a:'TFC'.indexOf(a),ex});
+ return[...ws,...ps];
+}
+const CTH=[
+ {q:'All analysts use Python. Some Python users know Rust. No one who knows Rust works in sales. Which must be true?',o:['Some Python users do not work in sales.','Some analysts know Rust.','No analysts work in sales.','Everyone who knows Rust is an analyst.'],ex:'The Python users who know Rust cannot be in sales. Nothing links analysts to Rust.'},
+ {q:'No managers are interns. Some interns are engineers. All engineers attend training. Which must be true?',o:['Some people who attend training are not managers.','No managers attend training.','All interns attend training.','Some managers are engineers.'],ex:'The interns who are engineers attend training, and as interns they are not managers.'},
+ {q:'Everyone on the design team speaks English. Nobody who speaks English is excused from the workshop. Linh is excused from the workshop. Which must be true?',o:['Linh does not speak English and is not on the design team.','Linh speaks English but is not on the design team.','Linh is on the design team.','It cannot be determined whether Linh is on the design team.'],ex:'Being excused rules out speaking English, and that rules out the design team.'},
+ {q:'Six people, P, Q, R, S, T and U, sit in seats 1 to 6 from left to right. P sits in seat 1. R sits in seat 4. Q sits directly to the left of R. T does not sit next to Q. U sits somewhere to the right of S. Who sits in seat 2?',o:['S','T','U','Q'],ex:'Q is in 3, so T cannot be in 2. U must be right of S, so U cannot be in 2 either. That leaves S.'},
+ {q:'Five tasks, A to E, are done one after another. C is done after E but before A. D is done immediately after A. B is done last. Which task is done second?',o:['C','A','D','E'],ex:'B is 5th and D follows A, so A and D are 3rd and 4th. E then C fill 1st and 2nd.'},
+ {q:'Five runners finish a race with no ties. Khoa beats Lan. Huy finishes immediately after Lan. Lan beats Mai. Tuan neither wins nor finishes last. Who finishes last?',o:['Mai','Huy','Tuan','Lan'],ex:'Two orders fit: Khoa, Lan, Huy, Tuan, Mai or Khoa, Tuan, Lan, Huy, Mai. Mai is last in both.'},
+ {q:'A city found that neighbourhoods with more street lights have fewer burglaries, and plans to add lights to cut burglaries. Which statement most strengthens the plan?',o:['Where lights were added last year, burglaries fell, while similar areas without new lights saw no fall.','Most burglaries in the city happen at night.','Residents say they feel safer under street lights.','Street lights are cheap to install and run.'],ex:'Only the first compares a change in lights with a change in burglaries against a control.'},
+ {q:'"The new phone sold more units in its first month than the old model did, so the new design is more popular." Which statement most weakens this?',o:['The new phone launched with a 30% discount the old model never had.','Some customers dislike the new phone\'s colour.','The old model sold well in its second month.','The new phone is slightly heavier.'],ex:'A big discount, not the design, could explain the higher sales.'},
+ {q:'"Our support team should switch to a chatbot, because it answers twice as many queries per hour as a person." Which assumption does this rely on?',o:['The chatbot resolves queries about as well as a person does.','Customers prefer chatting to phone calls.','The support team is currently overworked.','The chatbot is cheaper than any other software.'],ex:'Answering more queries only helps if the answers actually solve them.'},
+ {q:'In a survey, 70% of people own a laptop and 60% own a tablet. Which must be true?',o:['At least 30% own both.','Exactly 30% own both.','At most 30% own both.','60% own both.'],ex:'70% + 60% = 130%, so at least 30% must be counted twice. It could be more.'},
+ {q:'If the build passes, the app is deployed. If the app is deployed, users get the update. Users did not get the update. What follows?',o:['The build did not pass.','The build passed but the app was not deployed.','The app was deployed but users did not notice.','Nothing can be concluded about the build.'],ex:'Working backwards: no update means no deployment, and no deployment means the build did not pass.'},
+ {q:'Only members can book the tennis court. Kim booked the tennis court. Which must be true?',o:['Kim is a member.','Every member has booked the court.','Kim books the court regularly.','Anyone who is a member can book the court at any time.'],ex:'"Only members" makes membership necessary for booking.'},
+ {q:'After a company brought in flexible hours, sick leave fell by 10%. In the same year it moved to a new office with better ventilation. What is the most reasonable conclusion?',o:['The fall could be due to flexible hours, the new office, or both; the data cannot separate them.','Flexible hours cut sick leave by 10%.','The new office cut sick leave by 10%.','Sick leave will keep falling by 10% a year.'],ex:'Two changes happened at once, so the effect cannot be credited to either alone.'},
+ {q:'"No study has ever shown this supplement to be harmful, so it must be safe." What is the main flaw?',o:['It treats a lack of evidence of harm as proof of safety.','It relies on a biased study.','It attacks the people who doubt the supplement.','It assumes everyone takes the same dose.'],ex:'Absence of evidence is not evidence of absence.'},
+ {q:'Some of the reports were late. Every late report was reviewed by Thu. Which must be true?',o:['Thu reviewed at least one report.','Thu reviewed every report.','Every report Thu reviewed was late.','Thu reviews reports only when they are late.'],ex:'There is at least one late report, and Thu reviewed it.'},
+ {q:'"Students in the new programme scored 15% higher than last year\'s students, so the programme works." Which statement most weakens this?',o:['This year\'s exam was shorter and easier than last year\'s.','Teachers enjoyed running the programme.','Students in the programme came from several schools.','The programme cost more than expected.'],ex:'An easier exam could explain the higher scores on its own.'},
+ {q:'"We don\'t need to back up the database, because it has never failed." Which assumption does this rely on?',o:['The way it has behaved in the past guarantees how it will behave in future.','Backups are expensive.','The database holds little important data.','Other teams back up their databases.'],ex:'A clean record so far says nothing certain about tomorrow.'},
+ {q:'Every member of the chess club also plays Go. Half of the Go players are in the chess club. There are 40 Go players. How many chess club members do not play Go?',o:['0','20','40','It cannot be determined'],ex:'Every chess club member plays Go, so none of them are outside the Go group.'}
+];
+const genCTH=()=>shuffle(CTH).slice(0,16).map(c=>{const o=shuffle(c.o);return{stim:'',q:c.q,opts:o,a:o.indexOf(c.o[0]),ex:c.ex}});
+
+const SECS={
+ num:{name:'Numerical reasoning',n:12,min:10,gen:h=>h?genNumH():genNum(),blurb:'Tables, charts, percentages, ratios and number series.'},
+ verb:{name:'Verbal reasoning',n:15,min:10,gen:h=>h?genVerbH():genVerb(),blurb:'Word relationships, then passages marked True, False or Cannot say.'},
+ abs:{name:'Abstract reasoning',n:50,min:10,gen:h=>genAbs(h),blurb:'Picture sequences: pick the next figure. A speed test.'},
+ ct:{name:'Critical thinking',n:16,min:12,gen:h=>h?genCTH():genCT(),blurb:'Syllogisms, assumptions, arguments and arrangements.'}
+};
+const ORDER=['num','verb','abs','ct'];
+
+//UI
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i);
+const views=['home','run','brk','res'];
+const show=v=>{views.forEach(x=>$(x).hidden=x!==v);scrollTo(0,0)};
+let S=null,tick=null,sel=-1,MODE='std';try{MODE=localStorage.getItem('cogprac-mode')==='hard'?'hard':'std'}catch(e){}
+const NOTE={std:'Standard: the level of the first practice set.',hard:'Hard: two-table and chart-plus-table maths with traps built from common mistakes, longer passages, abstract sequences with two to four changing rules (some that change only every other frame), and multi-step logic. Same question counts and timers.'};
+function setMode(m){MODE=m;try{localStorage.setItem('cogprac-mode',m)}catch(e){}$('mStd').setAttribute('aria-pressed',m==='std');$('mHard').setAttribute('aria-pressed',m==='hard');$('mNote').textContent=NOTE[m]}
+const store={get(){try{return JSON.parse(localStorage.getItem('cogprac-hist')||'[]')}catch(e){return[]}},add(r){try{const h=store.get();h.unshift(r);localStorage.setItem('cogprac-hist',JSON.stringify(h.slice(0,60)))}catch(e){}}};
+
+function home(){
+ setMode(MODE);
+ $('secs').innerHTML=ORDER.map(k=>{const s=SECS[k];return`<div class="sec"><h3>${s.name}</h3><div class="n">${s.n}<span class="small"> questions</span></div><p>${s.min} minutes. ${s.blurb}</p><button data-k="${k}">Practise this section</button></div>`}).join('');
+ const h=store.get();$('histPanel').hidden=!h.length;
+ const runs=[];const by={};h.forEach((r,i)=>{const id=r.id||('old'+i);if(!by[id]){by[id]={id,full:!!r.f,h:!!r.h,d:r.d,items:{}};runs.push(by[id])}if(!by[id].items[r.k])by[id].items[r.k]=r});
+ $('hist').innerHTML=runs.slice(0,6).map(g=>{const ks=ORDER.filter(k=>g.items[k]);const tot=ks.reduce((a,k)=>a+g.items[k].s,0),n=ks.reduce((a,k)=>a+g.items[k].n,0);const title=g.full?'Full run':SECS[ks[0]].name;
+  return`<div class="hrun"><div class="hh"><b>${title}</b><span class="tag${g.h?' hard':''}">${g.h?'Hard':'Standard'}</span><span class="small">${g.d}</span>${g.full?`<span class="small">${tot}/${n} overall (${Math.round(tot/n*100)}%)</span>`:''}</div>${ks.map(k=>{const r=g.items[k];return`<div class="hrow"><span class="hn">${SECS[k].name.split(' ')[0]}</span><div class="hbar"><i style="width:${Math.round(r.s/r.n*100)}%"></i></div><span>${r.s}/${r.n}</span></div>`}).join('')}</div>`}).join('');
+ show('home');
+}
+function start(plan){S={plan,pi:0,res:{},hard:MODE==='hard',id:Date.now()};begin()}
+function begin(){
+ const k=S.plan[S.pi],s=SECS[k];
+ S.cur={k,qs:s.gen(S.hard),i:0,ans:[],t0:Date.now(),lim:s.min*60000};
+ show('run');render();clearInterval(tick);tick=setInterval(time,250);time();
+}
+function time(){
+ const c=S.cur,left=Math.max(0,c.lim-(Date.now()-c.t0)),sec=Math.ceil(left/1000);
+ $('rtime').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} left`;
+ $('rtime').classList.toggle('low',sec<=60);
+ $('rfill').style.width=(left/c.lim*100)+'%';
+ if(left<=0)finish();
+}
+function render(){
+ const c=S.cur,q=c.qs[c.i],s=SECS[c.k];sel=-1;
+ $('rsec').textContent=s.name+(S.hard?', Hard':'');$('rpos').textContent=`Question ${c.i+1} of ${c.qs.length}`;
+ if(q.abs){$('stim').innerHTML=`<div class="seq">${q.seq.map(frame).join('')}<div class="qm">?</div></div>`}
+ else $('stim').innerHTML=q.stim||'';
+ $('pre').textContent=q.pre||'';$('pre').hidden=!q.pre;
+ $('q').textContent=q.q;
+ const o=$('opts');o.className='opts'+(q.abs?' abs':'');
+ o.innerHTML=q.opts.map((x,i)=>`<button class="opt" role="radio" aria-checked="false" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${q.abs?frame(x):`<span></span>`}</button>`).join('');
+ if(!q.abs)[...o.children].forEach((b,i)=>b.lastChild.textContent=q.opts[i]);
+ $('next').disabled=true;$('next').textContent=c.i===c.qs.length-1?'Finish section':'Next';
+}
+function choose(i){sel=i;[...$('opts').children].forEach((b,j)=>b.setAttribute('aria-checked',j===i));$('next').disabled=false}
+function advance(v){const c=S.cur;c.ans[c.i]=v;c.i++;if(c.i>=c.qs.length)finish();else render()}
+function finish(){
+ clearInterval(tick);const c=S.cur;if(c.done)return;c.done=true;
+ const right=c.qs.filter((q,i)=>c.ans[i]===q.a).length;
+ S.res[c.k]={qs:c.qs,ans:c.ans,used:Math.min(c.lim,Date.now()-c.t0),right};
+ const d=new Date();store.add({id:S.id,f:S.plan.length>1,k:c.k,h:S.hard,s:right,n:c.qs.length,d:`${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}, ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`});
+ S.pi++;
+ if(S.pi<S.plan.length){
+  const nk=S.plan[S.pi],n=SECS[nk];
+  $('brkBox').innerHTML=`<h2>${SECS[c.k].name} done: ${right} of ${c.qs.length} right</h2><p>Next is <b>${n.name}</b>, ${n.n} questions in ${n.min} minutes. Take a breath, then start when you're ready.</p><div class="act" style="justify-content:flex-start"><button class="pri" id="goNext">Start ${n.name.toLowerCase()}</button><button id="stopHere">Stop and see results</button></div>`;
+  show('brk');
+ } else results();
+}
+function lab(q,i){if(i===undefined)return'skipped';return q.abs?'ABCD'[i]:`${'ABCD'[i]}, ${q.opts[i]}`}
+function results(){
+ const ks=Object.keys(S.res);
+ $('resTitle').textContent=(ks.length>1?'Your results':`${SECS[ks[0]].name}: your result`)+(S.hard?' (Hard)':'');
+ $('scores').innerHTML=ks.map(k=>{const r=S.res[k],m=Math.floor(r.used/60000),s=Math.round(r.used/1000)%60,ans=r.ans.filter(x=>x!==undefined).length;return`<div class="sc"><h3>${SECS[k].name}</h3><div class="big">${r.right}<span> / ${r.qs.length}</span></div><p class="small">Answered ${ans} of ${r.qs.length} in ${m}:${String(s).padStart(2,'0')}. Unanswered ones count as wrong.</p></div>`}).join('');
+ $('review').innerHTML=ks.map(k=>{const r=S.res[k];return`<details><summary>Review ${SECS[k].name.toLowerCase()} with explanations</summary>${r.qs.map((q,i)=>{const a=r.ans[i],ok=a===q.a,st=a===undefined?'<span class="st sk">Not answered</span>':ok?'<span class="st ok">Right</span>':'<span class="st no">Wrong</span>';
+  const body=q.abs?`<div class="mini">${q.seq.map(frame).join('')}<div class="qm">?</div>${frame(q.opts[q.a])}</div><div class="small">Last box: the right answer.</div>`:`<div>${esc(q.q)}</div>`;
+  return`<div class="rv"><div>${i+1}. ${st}</div>${body}<div>Your answer: ${esc(lab(q,a))}. Right answer: ${esc(lab(q,q.a))}.</div><div class="small">${esc(q.ex)}</div></div>`}).join('')}</details>`}).join('');
+ const one=ks.length===1?ks[0]:null;
+ $('resAct').innerHTML=(one?`<button class="pri" data-retake="${one}">Retake ${SECS[one].name.toLowerCase()}</button>`:`<button class="pri" data-retake="all">Retake the full run</button>`)+`<button id="toHome">Back to all sections</button>`;
+ show('res');
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('secs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)start([b.dataset.k])});
+$('startFull').addEventListener('click',()=>start(ORDER.slice()));
+$('mStd').addEventListener('click',()=>setMode('std'));
+$('mHard').addEventListener('click',()=>setMode('hard'));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.i)});
+$('next').addEventListener('click',()=>{if(sel>=0)advance(sel)});
+$('skip').addEventListener('click',()=>advance(undefined));
+$('quit').addEventListener('click',()=>{const c=S.cur;for(let i=c.i;i<c.qs.length;i++)c.ans[i]=undefined;finish()});
+$('brk').addEventListener('click',e=>{if(e.target.id==='goNext')begin();if(e.target.id==='stopHere')results()});
+$('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='toHome')home();else if(b.dataset.retake)start(b.dataset.retake==='all'?ORDER.slice():[b.dataset.retake])});
+addEventListener('keydown',e=>{if($('run').hidden)return;if(/^[1-4]$/.test(e.key)){choose(+e.key-1);e.preventDefault()}else if(e.key==='Enter'&&sel>=0&&document.activeElement?.id!=='skip'){advance(sel);e.preventDefault()}});
+home();
+}
+}
+</script>
+</body>
+</html>
